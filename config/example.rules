@@ -1,0 +1,4 @@
+# first match wins; default deny
+ALLOW 10.0.0.0/8 0.0.0.0/0 any
+DENY 0.0.0.0/0 0.0.0.0/0 22
+ALLOW 0.0.0.0/0 10.0.0.9 22
