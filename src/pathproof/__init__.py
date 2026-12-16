@@ -143,7 +143,10 @@ def prove(rules: list[NetworkRule], source: str, destination: str, port: str) ->
         dst_addr = ip.ip_address(destination)
     except ValueError as exc:
         return False, [f"invalid query address: {exc}"]
-    port_num = int(port)
+    try:
+        port_num = int(port)
+    except ValueError:
+        return False, ["invalid query port: not an integer"]
     for rule in rules:
         try:
             in_src = src_addr in _network(rule.src)
