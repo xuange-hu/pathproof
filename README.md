@@ -10,10 +10,24 @@ First-match semantics are explicit; the proof trace lists every rule considered.
 
 ```bash
 cd pathproof
-python -m pip install -e .
+python -m pip install "pathproof @ git+https://github.com/xuange-hu/pathproof@v1"
 python -m pathproof --rules config/example.rules --query "10.1.2.3 10.0.0.9 22"
 python -m pathproof --rules config/example.rules --format json
 python -m pathproof --rules config/example.rules --query "192.168.1.5 10.0.0.9 22"
+```
+
+第一条命令输出：
+
+```text
+pathproof report
+  rules       : 3
+  query       : 10.1.2.3 10.0.0.9 22
+  verdict     : ALLOW
+  findings    : 1
+  trace: line 2: ALLOW matched -> ALLOW
+  [critical] PP002 example.rules:4 broad allow to sensitive port
+             evidence: ALLOW 0.0.0.0/0 10.0.0.9 22 port=22
+  note: first-match semantics assumed; verify your firewall's actual evaluation order
 ```
 
 ## 输出
