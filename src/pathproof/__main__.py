@@ -19,6 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     report = audit_file(args.rules, args.query)
     print(render_json(report) if args.format == "json" else render_text(report))
+    if report.errors:
+        return 2
     return 0 if passes(report, args.fail_on) else 1
 
 
